@@ -1,5 +1,6 @@
 'use strict';
 const ROOT=new URL('./',self.location).pathname;
+const BUILD_VERSION='e168a75c7bf2fbae7ade677c572cd2e7236828ed1c9940fcbf993ff42ff216da';
 let runtime,key,config,loading,expires=0;
 const idb=()=>new Promise((resolve,reject)=>{const r=indexedDB.open('mignar-review-key-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('keys');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
 async function stored(value){const db=await idb();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('keys',value===undefined?'readonly':'readwrite'),store=tx.objectStore('keys'),r=value===undefined?store.get('active'):value===null?store.delete('active'):store.put(value,'active');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}finally{db.close();}}
